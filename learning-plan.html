@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة تعليمية - الخطة العلاجية</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">منصة تعليمية</span>
+        <span class="nav-logo-sub">للمرحلة الابتدائية</span>
+      </div>
+    </a>
+    <div class="nav-menu" id="nav-menu">
+      <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
+      <a href="subjects.html" class="nav-link"><i class="fa-solid fa-book-open"></i> المواد</a>
+      <a href="games.html" class="nav-link"><i class="fa-solid fa-gamepad"></i> الألعاب</a>
+      <a href="learning-plan.html" class="nav-link active"><i class="fa-solid fa-map"></i> الخطة العلاجية</a>
+      <a href="tips.html" class="nav-link"><i class="fa-solid fa-lightbulb"></i> نصائح</a>
+      <a href="about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> عن المنصة</a>
+      <a href="contact.html" class="nav-link"><i class="fa-solid fa-envelope"></i> تواصل</a>
+    </div>
+    <div class="nav-actions">
+      <a href="subjects.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-play"></i> ابدأ التعلم</a>
+      <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="page-header" style="background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="badge badge-primary" style="background: rgba(255,255,255,0.2); color: white; margin-bottom: 12px;">
+          <i class="fa-solid fa-map"></i> خطة مخصصة
+        </div>
+        <h1 class="page-header-title">الخطة العلاجية</h1>
+        <p class="page-header-subtitle">تحليل شامل لأدائك وخطة مخصصة لتحسين مستواك في كل مادة</p>
+        <div class="breadcrumb">
+          <a href="index.html">الرئيسية</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <span>الخطة العلاجية</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div class="container">
+
+      <div class="card" style="margin-bottom: 32px;">
+        <div class="card-header">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <h3 style="margin: 0; font-size: 1.1rem;">
+              <i class="fa-solid fa-chart-pie" style="color: var(--primary);"></i>
+              الأداء العام
+            </h3>
+            <button class="btn btn-outline btn-sm" onclick="refreshPlan()">
+              <i class="fa-solid fa-rotate"></i> تحديث
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="overall-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 24px;">
+            <div class="plan-stat-card">
+              <div class="plan-stat-icon bg-primary"><i class="fa-solid fa-calculator"></i></div>
+              <span class="plan-stat-number" id="overall-math">-</span>
+              <span class="plan-stat-label">الرياضيات</span>
+            </div>
+            <div class="plan-stat-card">
+              <div class="plan-stat-icon bg-secondary"><i class="fa-solid fa-pen-nib"></i></div>
+              <span class="plan-stat-number" id="overall-arabic">-</span>
+              <span class="plan-stat-label">اللغة العربية</span>
+            </div>
+            <div class="plan-stat-card">
+              <div class="plan-stat-icon bg-accent"><i class="fa-solid fa-language"></i></div>
+              <span class="plan-stat-number" id="overall-english">-</span>
+              <span class="plan-stat-label">الإنجليزية</span>
+            </div>
+            <div class="plan-stat-card">
+              <div class="plan-stat-icon bg-success"><i class="fa-solid fa-flask"></i></div>
+              <span class="plan-stat-number" id="overall-science">-</span>
+              <span class="plan-stat-label">العلوم</span>
+            </div>
+          </div>
+
+          <div id="progress-bars" style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="subject-progress-item">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                <span style="font-weight: 600; font-size: 0.9rem;"><i class="fa-solid fa-calculator" style="color: var(--primary);"></i> الرياضيات</span>
+                <span id="math-pct-label" style="font-size: 0.85rem; color: var(--text-muted);">لم يُختبر بعد</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="math-progress" style="width: 0%; background: var(--primary);"></div>
+              </div>
+            </div>
+            <div class="subject-progress-item">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                <span style="font-weight: 600; font-size: 0.9rem;"><i class="fa-solid fa-pen-nib" style="color: var(--secondary);"></i> اللغة العربية</span>
+                <span id="arabic-pct-label" style="font-size: 0.85rem; color: var(--text-muted);">لم يُختبر بعد</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="arabic-progress" style="width: 0%; background: var(--secondary);"></div>
+              </div>
+            </div>
+            <div class="subject-progress-item">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                <span style="font-weight: 600; font-size: 0.9rem;"><i class="fa-solid fa-language" style="color: var(--accent);"></i> اللغة الإنجليزية</span>
+                <span id="english-pct-label" style="font-size: 0.85rem; color: var(--text-muted);">لم يُختبر بعد</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="english-progress" style="width: 0%; background: var(--accent);"></div>
+              </div>
+            </div>
+            <div class="subject-progress-item">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                <span style="font-weight: 600; font-size: 0.9rem;"><i class="fa-solid fa-flask" style="color: var(--success);"></i> العلوم</span>
+                <span id="science-pct-label" style="font-size: 0.85rem; color: var(--text-muted);">لم يُختبر بعد</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="science-progress" style="width: 0%; background: var(--success);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="no-results-msg" class="card" style="margin-bottom: 32px; text-align: center; display: none;">
+        <div class="card-body" style="padding: 48px;">
+          <div style="font-size: 3rem; color: var(--text-muted); margin-bottom: 16px;">
+            <i class="fa-solid fa-clipboard-question"></i>
+          </div>
+          <h3 style="margin-bottom: 8px; color: var(--text-secondary);">لا توجد نتائج بعد</h3>
+          <p style="color: var(--text-muted); margin-bottom: 24px;">أجرِ اختباراً في إحدى المواد لرؤية خطتك العلاجية المخصصة</p>
+          <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <a href="math-quiz.html" class="btn btn-primary"><i class="fa-solid fa-calculator"></i> اختبار الرياضيات</a>
+            <a href="arabic-quiz.html" class="btn btn-secondary"><i class="fa-solid fa-pen-nib"></i> اختبار العربية</a>
+            <a href="english-quiz.html" class="btn btn-accent"><i class="fa-solid fa-language"></i> اختبار الإنجليزية</a>
+            <a href="science-quiz.html" class="btn btn-success"><i class="fa-solid fa-flask"></i> اختبار العلوم</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="plans-container"></div>
+
+      <div class="card" style="margin-top: 32px;">
+        <div class="card-header">
+          <h3 style="margin: 0; font-size: 1.1rem;">
+            <i class="fa-solid fa-lightbulb" style="color: var(--gold);"></i>
+            إرشادات عامة للتحسين
+          </h3>
+        </div>
+        <div class="card-body">
+          <div class="grid grid-2 gap-3">
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; background: var(--primary-light); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: var(--primary); flex-shrink: 0;">
+                <i class="fa-solid fa-repeat"></i>
+              </div>
+              <div>
+                <strong style="font-size: 0.95rem;">المراجعة المنتظمة</strong>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 4px 0 0;">راجع المواضيع التي أخطأت فيها مرة كل يوم</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; background: var(--secondary-light); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: var(--secondary); flex-shrink: 0;">
+                <i class="fa-solid fa-gamepad"></i>
+              </div>
+              <div>
+                <strong style="font-size: 0.95rem;">استخدم الألعاب التعليمية</strong>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 4px 0 0;">العب ألعاب مطابقة الكلمات وترتيب الحروف لتعزيز التعلم</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; background: var(--success-light); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: var(--success); flex-shrink: 0;">
+                <i class="fa-solid fa-pencil"></i>
+              </div>
+              <div>
+                <strong style="font-size: 0.95rem;">التدريب الكتابي</strong>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 4px 0 0;">اكتب المعلومات التي تجد صعوبة فيها عدة مرات</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <div style="width: 40px; height: 40px; background: var(--gold-light); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0;">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div>
+                <strong style="font-size: 0.95rem;">التعلم الجماعي</strong>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 4px 0 0;">ادرس مع زملائك وتبادلوا الأسئلة والإجابات</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 32px;">
+        <button class="btn btn-danger" onclick="resetAllResults()">
+          <i class="fa-solid fa-trash"></i>
+          مسح جميع النتائج وإعادة البدء
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="footer-logo-text">منصة تعليمية</span>
+        </div>
+        <p class="footer-desc">منصة تعليمية متكاملة للصفوف الابتدائية في المملكة العربية السعودية. نهدف إلى جعل التعلم ممتعاً وفعّالاً لكل طالب.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-snapchat"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">المواد الدراسية</h4>
+        <div class="footer-links">
+          <a href="math.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الرياضيات</a>
+          <a href="arabic.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة العربية</a>
+          <a href="english.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة الإنجليزية</a>
+          <a href="science.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> العلوم</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">الألعاب</h4>
+        <div class="footer-links">
+          <a href="memory-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> لعبة الذاكرة</a>
+          <a href="word-match-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> مطابقة الكلمات</a>
+          <a href="spelling-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> ترتيب الحروف</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">روابط مهمة</h4>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> عن المنصة</a>
+          <a href="learning-plan.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الخطة العلاجية</a>
+          <a href="tips.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> نصائح دراسية</a>
+          <a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">جميع الحقوق محفوظة &copy; 2026 منصة تعليمية - المملكة العربية السعودية</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">سياسة الخصوصية</a>
+        <a href="#" class="footer-bottom-link">شروط الاستخدام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top"><i class="fa-solid fa-chevron-up"></i></button>
+<div class="sticky-reset">
+  <button class="btn-reset" onclick="resetAllResults()"><i class="fa-solid fa-rotate-left"></i> إعادة التعيين</button>
+</div>
+
+<script src="storage.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+  const SUBJECTS_CONFIG = [
+    {
+      key: 'math',
+      name: 'الرياضيات',
+      icon: 'fa-calculator',
+      color: 'primary',
+      quizUrl: 'math-quiz.html',
+      resultUrl: 'math-result.html',
+      topics: {
+        'الجمع': ['تدرب على جمع الأعداد من 1 إلى 100', 'استخدم أصابعك أو الأشياء للمساعدة', 'حل 10 مسائل جمع يومياً'],
+        'الطرح': ['راجع قواعد الطرح الأساسية', 'تدرب على طرح الأعداد الصغيرة أولاً', 'استخدم خط الأعداد للمساعدة'],
+        'الضرب': ['احفظ جدول الضرب من 1 إلى 10', 'كرر الجدول يومياً حتى تحفظه', 'استخدم لعبة مطابقة الأعداد'],
+        'القسمة': ['تذكر أن القسمة عكس الضرب', 'تدرب على القسمة البسيطة أولاً', 'استخدم جدول الضرب للمساعدة في القسمة'],
+        'الكسور': ['افهم معنى الكسر كجزء من الكل', 'ارسم أشكالاً لتوضيح الكسور', 'تدرب على الكسور البسيطة'],
+        'المضاعفات': ['تعلم مضاعفات كل عدد', 'اربط المضاعفات بجدول الضرب', 'تدرب على إيجاد المضاعفات']
+      }
+    },
+    {
+      key: 'arabic',
+      name: 'اللغة العربية',
+      icon: 'fa-pen-nib',
+      color: 'secondary',
+      quizUrl: 'arabic-quiz.html',
+      resultUrl: 'arabic-result.html',
+      topics: {
+        'الحروف': ['راجع أشكال الحروف في أول ووسط وآخر الكلمة', 'تدرب على كتابة كل حرف 10 مرات', 'اقرأ كلمات تحتوي على الحرف'],
+        'الإملاء': ['راجع قواعد الهمزة والتاء المربوطة', 'اكتب كلمات صعبة عدة مرات', 'استخدم القاموس لمعرفة الكتابة الصحيحة'],
+        'القواعد': ['راجع قواعد المذكر والمؤنث', 'تعلم علامات الإعراب الأساسية', 'اقرأ جملاً وحدد أجزاءها'],
+        'المفردات': ['احفظ 5 كلمات جديدة كل يوم', 'استخدم الكلمات الجديدة في جمل', 'اقرأ قصصاً عربية قصيرة'],
+        'التعبير': ['تدرب على وصف الصور', 'اكتب جملاً قصيرة عن يومك', 'اقرأ نماذج من التعبير الجيد']
+      }
+    },
+    {
+      key: 'english',
+      name: 'اللغة الإنجليزية',
+      icon: 'fa-language',
+      color: 'accent',
+      quizUrl: 'english-quiz.html',
+      resultUrl: 'english-result.html',
+      topics: {
+        'Alphabet': ['راجع الحروف الإنجليزية الكبيرة والصغيرة', 'استمع لأغنية ABC', 'تدرب على كتابة كل حرف'],
+        'Vocabulary': ['احفظ 5 كلمات جديدة يومياً', 'استخدم البطاقات التعليمية', 'اربط الكلمة بصورتها'],
+        'Grammar': ['راجع قواعد الجمع والمفرد', 'تعلم أفعال الكينونة (am, is, are)', 'تدرب على بناء جمل بسيطة'],
+        'Colors': ['احفظ أسماء الألوان الإنجليزية', 'اربط كل لون باسمه الإنجليزي', 'استخدمها في جمل'],
+        'Numbers': ['راجع الأعداد من 1 إلى 100', 'تعلم كتابة الأعداد بالكلمات', 'تدرب على قراءتها بصوت عالٍ']
+      }
+    },
+    {
+      key: 'science',
+      name: 'العلوم',
+      icon: 'fa-flask',
+      color: 'success',
+      quizUrl: 'science-quiz.html',
+      resultUrl: 'science-result.html',
+      topics: {
+        'الفضاء': ['ارسم مخططاً للمجموعة الشمسية', 'احفظ أسماء الكواكب بالترتيب', 'شاهد مقاطع عن الفضاء'],
+        'النباتات': ['تعلم أجزاء النبات ووظيفة كل جزء', 'ازرع نبتة صغيرة في المنزل', 'ارسم دورة حياة النبات'],
+        'الحيوانات': ['صنّف الحيوانات (ثدييات، طيور، زواحف)', 'تعلم خصائص كل مجموعة', 'ارسم شجرة تصنيف الحيوانات'],
+        'جسم الإنسان': ['احفظ أسماء الأعضاء الرئيسية', 'تعلم وظيفة كل عضو', 'ارسم جسم الإنسان وسمّ أجزاءه'],
+        'حالات المادة': ['تعلم الفرق بين الصلب والسائل والغاز', 'لاحظ أمثلة من حياتك اليومية', 'افهم كيف تتحول المادة بين الحالات']
+      }
+    }
+  ];
+
+  document.addEventListener('DOMContentLoaded', function() {
+    loadLearningPlan();
+  });
+
+  function loadLearningPlan() {
+    let hasAnyResult = false;
+
+    SUBJECTS_CONFIG.forEach(sub => {
+      const result = Storage.getLatestQuizResult(sub.key);
+      const best = Storage.getBestScore(sub.key);
+
+      document.getElementById(`overall-${sub.key}`).textContent = best > 0 ? best + '%' : '-';
+
+      if (best > 0) {
+        hasAnyResult = true;
+        document.getElementById(`${sub.key}-progress`).style.width = best + '%';
+        const label = document.getElementById(`${sub.key}-pct-label`);
+        label.textContent = best + '%';
+        label.style.color = best >= 80 ? 'var(--success)' : best >= 60 ? 'var(--gold)' : 'var(--danger)';
+      }
+    });
+
+    if (!hasAnyResult) {
+      document.getElementById('no-results-msg').style.display = 'block';
+      document.getElementById('plans-container').innerHTML = '';
+      return;
+    }
+
+    renderPlans();
+  }
+
+  function renderPlans() {
+    const container = document.getElementById('plans-container');
+    container.innerHTML = '';
+
+    SUBJECTS_CONFIG.forEach(sub => {
+      const result = Storage.getLatestQuizResult(sub.key);
+      if (!result) return;
+
+      const pct = result.percentage;
+      const statusClass = pct >= 80 ? 'success' : pct >= 60 ? 'warning' : 'danger';
+      const statusText = pct >= 80 ? 'ممتاز' : pct >= 60 ? 'جيد' : 'يحتاج تحسين';
+      const statusIcon = pct >= 80 ? 'fa-check-circle' : pct >= 60 ? 'fa-exclamation-circle' : 'fa-times-circle';
+
+      const weakTopics = [];
+      if (result.wrongAnswers) {
+        result.wrongAnswers.forEach(a => {
+          if (a.topic && !weakTopics.includes(a.topic)) {
+            weakTopics.push(a.topic);
+          }
+        });
+      }
+
+      const topicsToShow = weakTopics.length > 0 ? weakTopics : (pct < 80 ? Object.keys(sub.topics).slice(0, 2) : []);
+
+      const planCard = document.createElement('div');
+      planCard.className = 'card';
+      planCard.style.marginBottom = '24px';
+
+      planCard.innerHTML = `
+        <div class="card-header">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div class="feature-icon bg-${sub.color}" style="width: 44px; height: 44px; font-size: 1.1rem; margin: 0;">
+                <i class="fa-solid ${sub.icon}"></i>
+              </div>
+              <div>
+                <h3 style="margin: 0; font-size: 1.05rem;">${sub.name}</h3>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">آخر نتيجة: ${pct}%</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span class="badge badge-${statusClass === 'success' ? 'success' : statusClass === 'warning' ? 'gold' : 'danger'}">
+                <i class="fa-solid ${statusIcon}"></i> ${statusText}
+              </span>
+              <a href="${sub.quizUrl}" class="btn btn-${sub.color} btn-sm">
+                <i class="fa-solid fa-rotate-left"></i> أعد الاختبار
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          ${pct >= 80 ? `
+            <div class="alert alert-success">
+              <i class="fa-solid fa-trophy"></i>
+              <span>أداء ممتاز! أنت متفوق في ${sub.name}. استمر في هذا المستوى الرائع.</span>
+            </div>
+          ` : `
+            <div class="alert alert-${statusClass === 'warning' ? 'warning' : 'danger'}" style="margin-bottom: 20px;">
+              <i class="fa-solid fa-map"></i>
+              <span>${pct >= 60 ? 'أداء جيد! إليك بعض النقاط لتحسين مستواك أكثر.' : 'لا تيأس! إليك خطة علاجية مخصصة لمساعدتك على التحسن.'}</span>
+            </div>
+            ${topicsToShow.length > 0 ? `
+              <h4 style="font-size: 0.95rem; margin-bottom: 16px; color: var(--text-primary);">
+                <i class="fa-solid fa-map-pin" style="color: var(--danger);"></i>
+                المواضيع التي تحتاج مراجعة:
+              </h4>
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                ${topicsToShow.map(topic => {
+                  const tips = sub.topics[topic] || ['راجع هذا الموضوع مجدداً', 'تدرب عليه يومياً', 'اطلب المساعدة من معلمك'];
+                  return `
+                    <div style="background: var(--bg); border-radius: var(--radius); padding: 16px; border-right: 4px solid var(--${sub.color});">
+                      <div style="font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">
+                        <i class="fa-solid fa-bookmark" style="color: var(--${sub.color});"></i>
+                        ${topic}
+                      </div>
+                      <div class="weakness-tips">
+                        ${tips.map(t => `<div class="weakness-tip"><i class="fa-solid fa-check-circle"></i><span>${t}</span></div>`).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="weakness-tips">
+                <div class="weakness-tip"><i class="fa-solid fa-check-circle"></i><span>راجع جميع المواضيع للحفاظ على مستواك</span></div>
+                <div class="weakness-tip"><i class="fa-solid fa-check-circle"></i><span>جرّب الألعاب التعليمية لتعزيز معلوماتك</span></div>
+              </div>
+            `}
+          `}
+        </div>
+      `;
+
+      container.appendChild(planCard);
+    });
+  }
+
+  function refreshPlan() {
+    loadLearningPlan();
+    showToast('تم تحديث الخطة العلاجية', 'success');
+  }
+
+  function resetAllResults() {
+    if (confirm('هل أنت متأكد من مسح جميع النتائج؟ لا يمكن التراجع عن هذا الإجراء.')) {
+      Storage.resetAll();
+      showToast('تم مسح جميع النتائج', 'success');
+      setTimeout(() => location.reload(), 1500);
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة تعليمية - لعبة الذاكرة</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">منصة تعليمية</span>
+        <span class="nav-logo-sub">للمرحلة الابتدائية</span>
+      </div>
+    </a>
+    <div class="nav-menu" id="nav-menu">
+      <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
+      <a href="games.html" class="nav-link active"><i class="fa-solid fa-gamepad"></i> الألعاب</a>
+    </div>
+    <div class="nav-actions">
+      <a href="games.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-right"></i> الألعاب</a>
+      <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="page-header" style="background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%); padding: 36px 0;">
+    <div class="container">
+      <div class="page-header-content">
+        <h1 class="page-header-title">لعبة الذاكرة</h1>
+        <p class="page-header-subtitle">اكتشف الأزواج المتطابقة وقوّ ذاكرتك</p>
+        <div class="breadcrumb">
+          <a href="index.html">الرئيسية</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <a href="games.html">الألعاب</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <span>لعبة الذاكرة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div class="container">
+
+      <div class="game-scoreboard">
+        <div class="game-score-item">
+          <span class="game-score-value" id="memory-score">0</span>
+          <span class="game-score-label">النقاط</span>
+        </div>
+        <div class="game-score-divider"></div>
+        <div class="game-score-item">
+          <span class="game-score-value" id="memory-moves">0</span>
+          <span class="game-score-label">الحركات</span>
+        </div>
+        <div class="game-score-divider"></div>
+        <div class="game-score-item">
+          <span class="game-score-value" id="memory-time">0ث</span>
+          <span class="game-score-label">الوقت</span>
+        </div>
+        <div class="game-score-divider"></div>
+        <div class="game-score-item">
+          <span class="game-score-value" id="memory-pairs">0/0</span>
+          <span class="game-score-label">الأزواج</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px;">
+        <select class="form-input form-select" id="card-set" style="width: auto; padding: 10px 40px 10px 16px;">
+          <option value="arabic">حروف عربية</option>
+          <option value="numbers">أرقام</option>
+          <option value="english">كلمات إنجليزية</option>
+        </select>
+        <button class="btn btn-primary" onclick="startGame()">
+          <i class="fa-solid fa-play"></i> ابدأ اللعبة
+        </button>
+        <button class="btn btn-outline" onclick="resetGame()">
+          <i class="fa-solid fa-rotate-left"></i> إعادة تعيين
+        </button>
+      </div>
+
+      <div class="card" style="margin-bottom: 24px; background: var(--primary-light); border-color: var(--primary-muted);">
+        <div class="card-body" style="padding: 16px 24px;">
+          <div style="display: flex; align-items: center; gap: 10px; color: var(--primary-dark); font-size: 0.875rem; font-weight: 600;">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>اضغط على بطاقتين لكشفهما، إذا تطابقتا تبقيان مكشوفتين. اكتشف جميع الأزواج للفوز!</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="memory-board" class="memory-board" style="max-width: 640px; margin: 0 auto; min-height: 320px; position: relative;">
+        <div id="memory-start-overlay" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(248,250,252,0.97); border-radius: var(--radius-lg); z-index: 10; min-height: 280px;">
+          <div style="text-align: center; padding: 40px;">
+            <div style="font-size: 3rem; color: var(--primary); margin-bottom: 16px;">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3 style="margin-bottom: 8px;">لعبة الذاكرة</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 0.9rem;">
+              اختر مجموعة البطاقات ثم اضغط "ابدأ اللعبة"
+            </p>
+            <button class="btn btn-primary btn-lg" onclick="startGame()">
+              <i class="fa-solid fa-play"></i> ابدأ اللعبة
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="footer-logo-text">منصة تعليمية</span>
+        </div>
+        <p class="footer-desc">منصة تعليمية متكاملة للصفوف الابتدائية في المملكة العربية السعودية. نهدف إلى جعل التعلم ممتعاً وفعّالاً لكل طالب.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-snapchat"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">المواد الدراسية</h4>
+        <div class="footer-links">
+          <a href="math.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الرياضيات</a>
+          <a href="arabic.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة العربية</a>
+          <a href="english.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة الإنجليزية</a>
+          <a href="science.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> العلوم</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">الألعاب</h4>
+        <div class="footer-links">
+          <a href="memory-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> لعبة الذاكرة</a>
+          <a href="word-match-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> مطابقة الكلمات</a>
+          <a href="spelling-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> ترتيب الحروف</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">روابط مهمة</h4>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> عن المنصة</a>
+          <a href="learning-plan.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الخطة العلاجية</a>
+          <a href="tips.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> نصائح دراسية</a>
+          <a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">جميع الحقوق محفوظة &copy; 2026 منصة تعليمية - المملكة العربية السعودية</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">سياسة الخصوصية</a>
+        <a href="#" class="footer-bottom-link">شروط الاستخدام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top"><i class="fa-solid fa-chevron-up"></i></button>
+<div class="sticky-reset">
+  <button class="btn-reset" onclick="resetGame()"><i class="fa-solid fa-rotate-left"></i> إعادة التعيين</button>
+</div>
+
+<script src="storage.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script src="games.js"></script>
+<script>
+  function startGame() {
+    const set = document.getElementById('card-set').value;
+    const overlay = document.getElementById('memory-start-overlay');
+    if (overlay) overlay.remove();
+    MemoryGame.init(set);
+  }
+
+  function resetGame() {
+    const board = document.getElementById('memory-board');
+    if (board) {
+      board.innerHTML = `
+        <div id="memory-start-overlay" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(248,250,252,0.97); border-radius: var(--radius-lg); z-index: 10; min-height: 280px;">
+          <div style="text-align: center; padding: 40px;">
+            <div style="font-size: 3rem; color: var(--primary); margin-bottom: 16px;"><i class="fa-solid fa-brain"></i></div>
+            <h3 style="margin-bottom: 8px;">لعبة الذاكرة</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 0.9rem;">اختر مجموعة البطاقات ثم اضغط "ابدأ اللعبة"</p>
+            <button class="btn btn-primary btn-lg" onclick="startGame()"><i class="fa-solid fa-play"></i> ابدأ اللعبة</button>
+          </div>
+        </div>
+      `;
+    }
+    clearInterval(MemoryGame.timer);
+    MemoryGame.cards = [];
+    MemoryGame.flippedCards = [];
+    MemoryGame.matchedPairs = 0;
+    MemoryGame.moves = 0;
+    MemoryGame.score = 0;
+    MemoryGame.timeElapsed = 0;
+    MemoryGame.updateScoreboard();
+    showToast('تم إعادة تعيين اللعبة', 'info');
+  }
+</script>
+</body>
+</html>

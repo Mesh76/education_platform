@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة تعليمية - نتيجة العلوم</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">منصة تعليمية</span>
+        <span class="nav-logo-sub">للمرحلة الابتدائية</span>
+      </div>
+    </a>
+    <div class="nav-menu" id="nav-menu">
+      <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
+      <a href="subjects.html" class="nav-link active"><i class="fa-solid fa-book-open"></i> المواد</a>
+      <a href="games.html" class="nav-link"><i class="fa-solid fa-gamepad"></i> الألعاب</a>
+      <a href="learning-plan.html" class="nav-link"><i class="fa-solid fa-map"></i> الخطة العلاجية</a>
+    </div>
+    <div class="nav-actions">
+      <a href="science-quiz.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-rotate-left"></i> إعادة الاختبار</a>
+      <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="page-header" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 40px 0;">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="badge badge-primary" style="background: rgba(255,255,255,0.2); color: white; margin-bottom: 12px;">
+          <i class="fa-solid fa-chart-bar"></i> النتائج
+        </div>
+        <h1 class="page-header-title">نتيجة اختبار العلوم</h1>
+        <p class="page-header-subtitle">شاهد أداءك وتعرّف على نقاط القوة والضعف</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div class="container">
+      <div id="result-container">
+        <div class="card" style="max-width: 700px; margin: 0 auto; text-align: center;">
+          <div class="card-body" style="padding: 48px;">
+            <div id="score-circle-container" style="margin-bottom: 32px;">
+              <div class="score-circle" id="score-circle">
+                <span class="score-circle-number" id="score-number">-</span>
+                <span class="score-circle-label">نقطة</span>
+              </div>
+            </div>
+
+            <h2 id="result-title" style="margin-bottom: 8px;">جاري التحميل...</h2>
+            <p id="result-subtitle" style="color: var(--text-secondary); margin-bottom: 32px;"></p>
+
+            <div id="result-stats" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px;">
+              <div class="plan-stat-card">
+                <div class="plan-stat-icon bg-success"><i class="fa-solid fa-check"></i></div>
+                <span class="plan-stat-number" id="correct-count">0</span>
+                <span class="plan-stat-label">إجابة صحيحة</span>
+              </div>
+              <div class="plan-stat-card">
+                <div class="plan-stat-icon bg-danger"><i class="fa-solid fa-xmark"></i></div>
+                <span class="plan-stat-number" id="wrong-count">0</span>
+                <span class="plan-stat-label">إجابة خاطئة</span>
+              </div>
+              <div class="plan-stat-card">
+                <div class="plan-stat-icon bg-gold"><i class="fa-solid fa-percent"></i></div>
+                <span class="plan-stat-number" id="percent-score">0%</span>
+                <span class="plan-stat-label">النسبة المئوية</span>
+              </div>
+            </div>
+
+            <div id="result-actions" style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+              <a href="science-quiz.html" class="btn btn-primary">
+                <i class="fa-solid fa-rotate-left"></i> إعادة الاختبار
+              </a>
+              <a href="learning-plan.html" class="btn btn-secondary">
+                <i class="fa-solid fa-map"></i> الخطة العلاجية
+              </a>
+              <a href="subjects.html" class="btn btn-outline">
+                <i class="fa-solid fa-book-open"></i> المواد الأخرى
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div id="answers-review" class="card" style="max-width: 700px; margin: 24px auto 0;">
+          <div class="card-header">
+            <h3 style="margin: 0; font-size: 1.1rem;">
+              <i class="fa-solid fa-list-check" style="color: var(--primary);"></i>
+              مراجعة الإجابات
+            </h3>
+          </div>
+          <div class="card-body" id="answers-list">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<button class="back-to-top"><i class="fa-solid fa-chevron-up"></i></button>
+<div class="sticky-reset">
+  <button class="btn-reset" onclick="resetAndRetry()"><i class="fa-solid fa-rotate-left"></i> إعادة التعيين</button>
+</div>
+
+<script src="storage.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+  const SUBJECT = 'science';
+  const SUBJECT_NAME = 'العلوم';
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const result = Storage.getLatestQuizResult(SUBJECT);
+    if (!result) {
+      document.getElementById('score-number').textContent = '-';
+      document.getElementById('result-title').textContent = 'لا توجد نتائج بعد';
+      document.getElementById('result-subtitle').textContent = 'أجرِ الاختبار أولاً لرؤية نتائجك';
+      document.getElementById('answers-review').style.display = 'none';
+      return;
+    }
+    const pct = result.percentage || 0;
+    document.getElementById('score-number').textContent = result.correct || 0;
+    document.getElementById('correct-count').textContent = result.correct || 0;
+    document.getElementById('wrong-count').textContent = result.wrong || 0;
+    document.getElementById('percent-score').textContent = pct + '%';
+    const scoreCircle = document.getElementById('score-circle');
+    if (pct >= 80) {
+      scoreCircle.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+      document.getElementById('result-title').textContent = 'ممتاز! أداء رائع';
+      document.getElementById('result-subtitle').textContent = 'أنت متفوق في ' + SUBJECT_NAME + '! استمر في هذا المستوى الرائع.';
+      setTimeout(() => launchConfetti(), 500);
+    } else if (pct >= 60) {
+      scoreCircle.style.background = 'linear-gradient(135deg, #f59e0b, #d97706)';
+      document.getElementById('result-title').textContent = 'جيد! يمكنك التحسن أكثر';
+      document.getElementById('result-subtitle').textContent = 'أداء جيد في ' + SUBJECT_NAME + '. راجع الخطة العلاجية لتحسين نتيجتك.';
+    } else {
+      scoreCircle.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+      document.getElementById('result-title').textContent = 'تحتاج لمزيد من التدريب';
+      document.getElementById('result-subtitle').textContent = 'لا تيأس! راجع الخطة العلاجية المخصصة لك لتحسين مستواك.';
+    }
+    if (result.wrongAnswers && result.wrongAnswers.length > 0) {
+      const list = document.getElementById('answers-list');
+      list.innerHTML = result.wrongAnswers.map((w, i) => `
+        <div style="background: var(--danger-light); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; border: 1px solid #fecaca;">
+          <div style="font-size: 0.85rem; font-weight: 700; color: #991b1b; margin-bottom: 6px;"><i class="fa-solid fa-xmark"></i> السؤال ${i+1}: ${w.question || 'سؤال'}</div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8rem;">
+            <span style="color: var(--danger);"><i class="fa-solid fa-times"></i> إجابتك: ${w.selectedAnswer || '-'}</span>
+            <span style="color: var(--success);"><i class="fa-solid fa-check"></i> الصحيحة: ${w.correctAnswer || '-'}</span>
+          </div>
+        </div>`).join('');
+    }
+  });
+
+  function resetAndRetry() {
+    Storage.resetQuizResults();
+    showToast('تم إعادة تعيين النتائج', 'success');
+    setTimeout(() => window.location.href = 'science-quiz.html', 1500);
+  }
+</script>
+</body>
+</html>

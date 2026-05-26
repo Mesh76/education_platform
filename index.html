@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة تعليمية - الصفحة الرئيسية</title>
+  <meta name="description" content="منصة تعليمية متكاملة للصفوف الابتدائية في المملكة العربية السعودية">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">منصة تعليمية</span>
+        <span class="nav-logo-sub">للمرحلة الابتدائية</span>
+      </div>
+    </a>
+
+    <div class="nav-menu" id="nav-menu">
+      <a href="index.html" class="nav-link active">
+        <i class="fa-solid fa-house"></i> الرئيسية
+      </a>
+      <a href="subjects.html" class="nav-link">
+        <i class="fa-solid fa-book-open"></i> المواد
+      </a>
+      <a href="games.html" class="nav-link">
+        <i class="fa-solid fa-gamepad"></i> الألعاب
+      </a>
+      <a href="learning-plan.html" class="nav-link">
+        <i class="fa-solid fa-map"></i> الخطة العلاجية
+      </a>
+      <a href="tips.html" class="nav-link">
+        <i class="fa-solid fa-lightbulb"></i> نصائح
+      </a>
+      <a href="about.html" class="nav-link">
+        <i class="fa-solid fa-circle-info"></i> عن المنصة
+      </a>
+      <a href="contact.html" class="nav-link">
+        <i class="fa-solid fa-envelope"></i> تواصل
+      </a>
+    </div>
+
+    <div class="nav-actions">
+      <a href="subjects.html" class="btn btn-primary btn-sm">
+        <i class="fa-solid fa-play"></i> ابدأ التعلم
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <section class="hero">
+    <div class="hero-bg-shapes">
+      <div class="hero-shape hero-shape-1"></div>
+      <div class="hero-shape hero-shape-2"></div>
+      <div class="hero-shape hero-shape-3"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <i class="fa-solid fa-star"></i>
+          منصة تعليمية معتمدة للمرحلة الابتدائية
+        </div>
+        <h1 class="hero-title">
+          تعلّم بطريقة
+          <span>ممتعة وتفاعلية</span>
+        </h1>
+        <p class="hero-description">
+          منصة تعليمية متكاملة مصممة خصيصاً لطلاب المرحلة الابتدائية في المملكة العربية السعودية.
+          تعلّم الرياضيات والعربي والإنجليزي والعلوم بأسلوب مبتكر وشيّق.
+        </p>
+        <div class="hero-buttons">
+          <a href="subjects.html" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-rocket"></i>
+            ابدأ التعلم الآن
+          </a>
+          <a href="games.html" class="btn btn-white btn-lg">
+            <i class="fa-solid fa-gamepad"></i>
+            العب وتعلم
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-number" data-counter="4">4</span>
+            <span class="hero-stat-label">مواد دراسية</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-number" data-counter="40">40</span>
+            <span class="hero-stat-label">سؤال تفاعلي</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-number" data-counter="3">3</span>
+            <span class="hero-stat-label">ألعاب تعليمية</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-container">
+          <img src="educational_image_1.png" alt="طلاب يتعلمون">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">لماذا منصتنا التعليمية؟</h2>
+        <p class="section-subtitle">نوفر بيئة تعليمية متكاملة تجمع بين المتعة والتعلم الفعّال</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon bg-primary">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+          <h3 class="feature-title">محتوى تعليمي شامل</h3>
+          <p class="feature-desc">دروس متكاملة في الرياضيات والعربي والإنجليزي والعلوم مصممة وفق المنهج السعودي</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon bg-secondary">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3 class="feature-title">اختبارات تفاعلية</h3>
+          <p class="feature-desc">اختبارات ذكية تقيس مستوى الطالب وتحدد نقاط القوة والضعف بدقة</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon bg-accent">
+            <i class="fa-solid fa-gamepad"></i>
+          </div>
+          <h3 class="feature-title">ألعاب تعليمية</h3>
+          <p class="feature-desc">ألعاب ممتعة تعزز التعلم من خلال المطابقة وترتيب الحروف ولعبة الذاكرة</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon bg-gold">
+            <i class="fa-solid fa-map-location-dot"></i>
+          </div>
+          <h3 class="feature-title">خطة علاجية ذكية</h3>
+          <p class="feature-desc">تحليل دقيق لأخطاء الطالب وتقديم خطة علاجية مخصصة لتحسين الأداء</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon bg-success">
+            <i class="fa-solid fa-mobile-screen"></i>
+          </div>
+          <h3 class="feature-title">متوافق مع جميع الأجهزة</h3>
+          <p class="feature-desc">يعمل بكفاءة على الهواتف والأجهزة اللوحية وأجهزة الكمبيوتر</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon bg-danger">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3 class="feature-title">تتبع التقدم</h3>
+          <p class="feature-desc">متابعة مستمرة لتقدم الطالب وعرض إحصائيات تفصيلية للأداء</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--bg);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">المواد الدراسية</h2>
+        <p class="section-subtitle">اختر المادة التي تريد دراستها وابدأ رحلة التعلم</p>
+      </div>
+
+      <div class="subjects-grid">
+        <div class="subject-card" onclick="window.location.href='math.html'">
+          <div class="subject-card-header">
+            <img src="math_subject.png" alt="الرياضيات">
+            <div class="subject-card-overlay"></div>
+            <div class="subject-card-icon bg-primary">
+              <i class="fa-solid fa-calculator"></i>
+            </div>
+          </div>
+          <div class="subject-card-body">
+            <h3 class="subject-card-title">الرياضيات</h3>
+            <p class="subject-card-desc">الجمع والطرح والضرب والقسمة والكسور والأعداد بطريقة ممتعة وتفاعلية</p>
+            <div class="subject-card-meta">
+              <span class="subject-card-lessons">
+                <i class="fa-solid fa-list-check"></i>
+                12 سؤال تفاعلي
+              </span>
+              <a href="math-quiz.html" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-play"></i> ابدأ
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="subject-card" onclick="window.location.href='arabic.html'">
+          <div class="subject-card-header">
+            <img src="arabic_subject.png" alt="اللغة العربية">
+            <div class="subject-card-overlay"></div>
+            <div class="subject-card-icon bg-secondary">
+              <i class="fa-solid fa-pen-nib"></i>
+            </div>
+          </div>
+          <div class="subject-card-body">
+            <h3 class="subject-card-title">اللغة العربية</h3>
+            <p class="subject-card-desc">قواعد اللغة العربية والإملاء والتعبير والقراءة للمرحلة الابتدائية</p>
+            <div class="subject-card-meta">
+              <span class="subject-card-lessons">
+                <i class="fa-solid fa-list-check"></i>
+                10 سؤال تفاعلي
+              </span>
+              <a href="arabic-quiz.html" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-play"></i> ابدأ
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="subject-card" onclick="window.location.href='english.html'">
+          <div class="subject-card-header">
+            <img src="english_subject.png" alt="اللغة الإنجليزية">
+            <div class="subject-card-overlay"></div>
+            <div class="subject-card-icon bg-accent">
+              <i class="fa-solid fa-language"></i>
+            </div>
+          </div>
+          <div class="subject-card-body">
+            <h3 class="subject-card-title">اللغة الإنجليزية</h3>
+            <p class="subject-card-desc">الأبجدية الإنجليزية والمفردات والقواعد الأساسية بأسلوب ممتع</p>
+            <div class="subject-card-meta">
+              <span class="subject-card-lessons">
+                <i class="fa-solid fa-list-check"></i>
+                10 سؤال تفاعلي
+              </span>
+              <a href="english-quiz.html" class="btn btn-accent btn-sm">
+                <i class="fa-solid fa-play"></i> ابدأ
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="subject-card" onclick="window.location.href='science.html'">
+          <div class="subject-card-header">
+            <img src="science_subject.png" alt="العلوم">
+            <div class="subject-card-overlay"></div>
+            <div class="subject-card-icon bg-success">
+              <i class="fa-solid fa-flask"></i>
+            </div>
+          </div>
+          <div class="subject-card-body">
+            <h3 class="subject-card-title">العلوم</h3>
+            <p class="subject-card-desc">الفضاء والنباتات والحيوانات وجسم الإنسان وحالات المادة</p>
+            <div class="subject-card-meta">
+              <span class="subject-card-lessons">
+                <i class="fa-solid fa-list-check"></i>
+                10 سؤال تفاعلي
+              </span>
+              <a href="science-quiz.html" class="btn btn-success btn-sm">
+                <i class="fa-solid fa-play"></i> ابدأ
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number" data-counter="4">4</span>
+          <span class="stat-label">مواد دراسية</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-counter="42">42</span>
+          <span class="stat-label">سؤال تفاعلي</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-counter="3">3</span>
+          <span class="stat-label">ألعاب تعليمية</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-counter="100">100</span>
+          <span class="stat-label">% مجاني</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">الألعاب التعليمية</h2>
+        <p class="section-subtitle">تعلم وأنت تلعب مع ألعابنا التفاعلية الممتعة</p>
+      </div>
+
+      <div class="games-grid">
+        <div class="game-card" onclick="window.location.href='memory-game.html'">
+          <div class="game-card-header">
+            <img src="memory_game.png" alt="لعبة الذاكرة">
+            <div class="game-card-badge">
+              <span class="badge badge-primary">
+                <i class="fa-solid fa-brain"></i> ذاكرة
+              </span>
+            </div>
+          </div>
+          <div class="game-card-body">
+            <h3 class="game-card-title">لعبة الذاكرة</h3>
+            <p class="game-card-desc">اكتشف الأزواج المتطابقة من البطاقات وقوّ ذاكرتك مع الحروف والأرقام</p>
+            <a href="memory-game.html" class="btn btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-play"></i> العب الآن
+            </a>
+          </div>
+        </div>
+
+        <div class="game-card" onclick="window.location.href='word-match-game.html'">
+          <div class="game-card-header">
+            <img src="word_matching_game.png" alt="مطابقة الكلمات">
+            <div class="game-card-badge">
+              <span class="badge badge-secondary">
+                <i class="fa-solid fa-link"></i> مطابقة
+              </span>
+            </div>
+          </div>
+          <div class="game-card-body">
+            <h3 class="game-card-title">مطابقة الكلمات</h3>
+            <p class="game-card-desc">طابق الكلمات العربية مع الإنجليزية أو المعادلات الرياضية مع نتائجها</p>
+            <a href="word-match-game.html" class="btn btn-secondary" style="width: 100%;">
+              <i class="fa-solid fa-play"></i> العب الآن
+            </a>
+          </div>
+        </div>
+
+        <div class="game-card" onclick="window.location.href='spelling-game.html'">
+          <div class="game-card-header">
+            <img src="letter_ordering_game.png" alt="ترتيب الحروف">
+            <div class="game-card-badge">
+              <span class="badge badge-gold">
+                <i class="fa-solid fa-spell-check"></i> إملاء
+              </span>
+            </div>
+          </div>
+          <div class="game-card-body">
+            <h3 class="game-card-title">ترتيب الحروف</h3>
+            <p class="game-card-desc">رتّب الحروف لتكوين الكلمة الصحيحة وطوّر مهاراتك الإملائية</p>
+            <a href="spelling-game.html" class="btn btn-gold" style="width: 100%;">
+              <i class="fa-solid fa-play"></i> العب الآن
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--bg);">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">آراء الطلاب والأهالي</h2>
+        <p class="section-subtitle">ماذا يقول مستخدمو منصتنا التعليمية</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">"المنصة رائعة جداً! ابني أصبح يحب الرياضيات بعد أن كان يكرهها. الألعاب التعليمية ممتعة جداً."</p>
+          <div class="testimonial-author">
+            <div>
+              <div class="testimonial-name">أم محمد</div>
+              <div class="testimonial-role">ولي أمر - الرياض</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-text">"أنا أحب لعبة الذاكرة كثيراً! وأصبحت أعرف كلمات إنجليزية كثيرة من لعبة المطابقة."</p>
+          <div class="testimonial-author">
+            <div>
+              <div class="testimonial-name">سالم</div>
+              <div class="testimonial-role">طالب - الصف الثالث</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+          <p class="testimonial-text">"الخطة العلاجية ساعدتني كثيراً في معرفة نقاط ضعف ابنتي وتحسين مستواها الدراسي."</p>
+          <div class="testimonial-author">
+            <div>
+              <div class="testimonial-name">أم نورة</div>
+              <div class="testimonial-role">ولي أمر - جدة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); padding: 80px 0;">
+    <div class="container text-center">
+      <h2 style="color: white; font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 16px;">
+        ابدأ رحلة التعلم اليوم!
+      </h2>
+      <p style="color: rgba(255,255,255,0.85); font-size: 1.05rem; margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto;">
+        انضم إلى آلاف الطلاب الذين يتعلمون بطريقة ممتعة وفعّالة على منصتنا التعليمية
+      </p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="subjects.html" class="btn btn-white btn-lg">
+          <i class="fa-solid fa-book-open"></i>
+          استعرض المواد
+        </a>
+        <a href="games.html" class="btn btn-lg" style="background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.4);">
+          <i class="fa-solid fa-gamepad"></i>
+          جرّب الألعاب
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="footer-logo-text">منصة تعليمية</span>
+        </div>
+        <p class="footer-desc">منصة تعليمية متكاملة للصفوف الابتدائية في المملكة العربية السعودية. نهدف إلى جعل التعلم ممتعاً وفعّالاً لكل طالب.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-snapchat"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">المواد الدراسية</h4>
+        <div class="footer-links">
+          <a href="math.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الرياضيات</a>
+          <a href="arabic.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة العربية</a>
+          <a href="english.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة الإنجليزية</a>
+          <a href="science.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> العلوم</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">الألعاب</h4>
+        <div class="footer-links">
+          <a href="memory-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> لعبة الذاكرة</a>
+          <a href="word-match-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> مطابقة الكلمات</a>
+          <a href="spelling-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> ترتيب الحروف</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">روابط مهمة</h4>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> عن المنصة</a>
+          <a href="learning-plan.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الخطة العلاجية</a>
+          <a href="tips.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> نصائح دراسية</a>
+          <a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">جميع الحقوق محفوظة &copy; 2026 منصة تعليمية - المملكة العربية السعودية</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">سياسة الخصوصية</a>
+        <a href="#" class="footer-bottom-link">شروط الاستخدام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="العودة للأعلى">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<div class="sticky-reset">
+  <button class="btn-reset" data-action="reset" data-target="all" title="إعادة تعيين البيانات">
+    <i class="fa-solid fa-rotate-left"></i>
+    إعادة التعيين
+  </button>
+</div>
+
+<script src="storage.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

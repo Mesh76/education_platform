@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة تعليمية - نتيجة اللغة العربية</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">منصة تعليمية</span>
+        <span class="nav-logo-sub">للمرحلة الابتدائية</span>
+      </div>
+    </a>
+    <div class="nav-menu" id="nav-menu">
+      <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
+      <a href="subjects.html" class="nav-link active"><i class="fa-solid fa-book-open"></i> المواد</a>
+      <a href="learning-plan.html" class="nav-link"><i class="fa-solid fa-map"></i> الخطة العلاجية</a>
+    </div>
+    <div class="nav-actions">
+      <a href="arabic-quiz.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-rotate-left"></i> إعادة الاختبار</a>
+      <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="page-header" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); padding: 36px 0;">
+    <div class="container">
+      <div class="page-header-content">
+        <h1 class="page-header-title">نتيجة اختبار اللغة العربية</h1>
+        <p class="page-header-subtitle">تحليل أدائك وخطتك العلاجية</p>
+        <div class="breadcrumb">
+          <a href="index.html">الرئيسية</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <a href="arabic.html">اللغة العربية</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <span>النتيجة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="result-container">
+
+        <div id="no-result" class="card" style="text-align: center; display: none;">
+          <div class="card-body" style="padding: 48px;">
+            <div style="font-size: 3rem; color: var(--text-muted); margin-bottom: 16px;"><i class="fa-solid fa-clipboard-question"></i></div>
+            <h3 style="margin-bottom: 8px;">لا توجد نتيجة</h3>
+            <p style="color: var(--text-muted); margin-bottom: 24px;">لم تُجرِ الاختبار بعد</p>
+            <a href="arabic-quiz.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-play"></i> ابدأ الاختبار</a>
+          </div>
+        </div>
+
+        <div id="result-content">
+          <div class="result-card" style="margin-bottom: 24px;">
+            <div id="result-circle" class="result-circle result-circle-good">
+              <span id="result-score" class="result-score" style="color: var(--primary);">0</span>
+              <span id="result-total" class="result-total">/ 0</span>
+            </div>
+            <h2 id="result-title" class="result-title">جاري التحميل...</h2>
+            <p id="result-message" class="result-message"></p>
+            <div class="result-stats">
+              <div class="result-stat">
+                <span id="stat-correct" class="result-stat-number" style="color: var(--success);">0</span>
+                <span class="result-stat-label">إجابة صحيحة</span>
+              </div>
+              <div class="result-stat">
+                <span id="stat-wrong" class="result-stat-number" style="color: var(--danger);">0</span>
+                <span class="result-stat-label">إجابة خاطئة</span>
+              </div>
+              <div class="result-stat">
+                <span id="stat-pct" class="result-stat-number" style="color: var(--primary);">0%</span>
+                <span class="result-stat-label">النسبة المئوية</span>
+              </div>
+            </div>
+            <div class="result-actions">
+              <a href="arabic-quiz.html" class="btn btn-primary"><i class="fa-solid fa-rotate-left"></i> إعادة الاختبار</a>
+              <a href="learning-plan.html" class="btn btn-outline"><i class="fa-solid fa-map"></i> الخطة العلاجية</a>
+              <a href="subjects.html" class="btn btn-white"><i class="fa-solid fa-book-open"></i> المواد</a>
+            </div>
+          </div>
+
+          <div id="remedial-section" class="card" style="margin-bottom: 24px; display: none;">
+            <div class="card-header"><h3 style="margin: 0; font-size: 1rem;"><i class="fa-solid fa-map" style="color: var(--primary);"></i> خطتك العلاجية</h3></div>
+            <div class="card-body" id="remedial-content"></div>
+          </div>
+
+          <div id="wrong-answers-section" class="card" style="display: none;">
+            <div class="card-header"><h3 style="margin: 0; font-size: 1rem;"><i class="fa-solid fa-list-check" style="color: var(--primary);"></i> مراجعة الإجابات الخاطئة</h3></div>
+            <div class="card-body" id="wrong-answers-content"></div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 24px;">
+          <button class="btn btn-danger" onclick="resetResults()"><i class="fa-solid fa-rotate-left"></i> إعادة تعيين النتائج</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="footer-logo-text">منصة تعليمية</span>
+        </div>
+        <p class="footer-desc">منصة تعليمية متكاملة للصفوف الابتدائية في المملكة العربية السعودية. نهدف إلى جعل التعلم ممتعاً وفعّالاً لكل طالب.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-snapchat"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">المواد الدراسية</h4>
+        <div class="footer-links">
+          <a href="math.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الرياضيات</a>
+          <a href="arabic.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة العربية</a>
+          <a href="english.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة الإنجليزية</a>
+          <a href="science.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> العلوم</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">الألعاب</h4>
+        <div class="footer-links">
+          <a href="memory-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> لعبة الذاكرة</a>
+          <a href="word-match-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> مطابقة الكلمات</a>
+          <a href="spelling-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> ترتيب الحروف</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">روابط مهمة</h4>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> عن المنصة</a>
+          <a href="learning-plan.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الخطة العلاجية</a>
+          <a href="tips.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> نصائح دراسية</a>
+          <a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">جميع الحقوق محفوظة &copy; 2026 منصة تعليمية - المملكة العربية السعودية</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">سياسة الخصوصية</a>
+        <a href="#" class="footer-bottom-link">شروط الاستخدام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top"><i class="fa-solid fa-chevron-up"></i></button>
+<div class="sticky-reset">
+  <button class="btn-reset" onclick="resetResults()"><i class="fa-solid fa-rotate-left"></i> إعادة التعيين</button>
+</div>
+
+<script src="storage.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+  const SUBJECT = 'arabic';
+  const SUBJECT_NAME = 'اللغة العربية';
+  const REMEDIAL_TIPS = {
+    'القراءة': ['اقرأ نصاً عربياً يومياً', 'تدرب على القراءة الجهرية', 'استخدم القاموس لفهم الكلمات الجديدة'],
+    'الكتابة': ['تدرب على كتابة الحروف يومياً', 'انسخ نصوصاً قصيرة', 'راجع قواعد الإملاء'],
+    'النحو': ['راجع قواعد النحو الأساسية', 'تدرب على تحليل الجمل', 'اقرأ أمثلة على القواعد'],
+    'المفردات': ['تعلم 5 كلمات جديدة يومياً', 'استخدم الكلمات الجديدة في جمل', 'راجع المفردات بانتظام'],
+    'عام': ['راجع جميع مواضيع اللغة العربية', 'تدرب على الأسئلة المتنوعة', 'اطلب المساعدة من معلمك']
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const result = Storage.getLatestQuizResult(SUBJECT);
+    if (!result) {
+      document.getElementById('no-result').style.display = 'block';
+      document.getElementById('result-content').style.display = 'none';
+      return;
+    }
+    renderResult(result);
+  });
+
+  function renderResult(result) {
+    const pct = result.percentage || 0;
+    const correct = result.correct || 0;
+    const wrong = result.wrong || 0;
+    const total = result.total || 0;
+
+    const circle = document.getElementById('result-circle');
+    circle.className = 'result-circle ' + (pct >= 80 ? 'result-circle-excellent' : pct >= 60 ? 'result-circle-good' : pct >= 40 ? 'result-circle-average' : 'result-circle-poor');
+    document.getElementById('result-score').textContent = correct;
+    document.getElementById('result-score').style.color = pct >= 80 ? 'var(--success)' : pct >= 60 ? 'var(--primary)' : pct >= 40 ? 'var(--gold)' : 'var(--danger)';
+    document.getElementById('result-total').textContent = '/ ' + total;
+
+    let title, message;
+    if (pct >= 80) { title = 'ممتاز! أحسنت'; message = 'أداء رائع في اختبار ' + SUBJECT_NAME + '! استمر في هذا المستوى المتميز.'; }
+    else if (pct >= 60) { title = 'جيد! يمكنك التحسن'; message = 'أداء جيد في اختبار ' + SUBJECT_NAME + '. راجع الإجابات الخاطئة لتحسين مستواك.'; }
+    else if (pct >= 40) { title = 'مقبول - تحتاج مراجعة'; message = 'تحتاج إلى مراجعة مواضيع ' + SUBJECT_NAME + '. اتبع الخطة العلاجية للتحسن.'; }
+    else { title = 'تحتاج جهداً أكثر'; message = 'لا تيأس! راجع مواضيع ' + SUBJECT_NAME + ' بشكل منتظم واتبع الخطة العلاجية.'; }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-message').textContent = message;
+    document.getElementById('stat-correct').textContent = correct;
+    document.getElementById('stat-wrong').textContent = wrong;
+    document.getElementById('stat-pct').textContent = pct + '%';
+
+    if (pct < 80 && result.wrongAnswers && result.wrongAnswers.length > 0) {
+      const topics = {};
+      result.wrongAnswers.forEach(w => { const t = w.topic || 'عام'; if (!topics[t]) topics[t] = 0; topics[t]++; });
+      const remedialSection = document.getElementById('remedial-section');
+      const remedialContent = document.getElementById('remedial-content');
+      remedialSection.style.display = 'block';
+      remedialContent.innerHTML = Object.entries(topics).map(([topic, count]) => {
+        const tips = REMEDIAL_TIPS[topic] || REMEDIAL_TIPS['عام'];
+        return `<div style="background: var(--bg); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; border-right: 4px solid var(--primary);">
+          <div style="font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
+            <span><i class="fa-solid fa-bookmark" style="color: var(--primary);"></i> ${topic}</span>
+            <span class="badge badge-danger">${count} خطأ</span>
+          </div>
+          <div class="weakness-tips">${tips.map(t => `<div class="weakness-tip"><i class="fa-solid fa-check-circle"></i><span>${t}</span></div>`).join('')}</div>
+        </div>`;
+      }).join('');
+    }
+
+    if (result.wrongAnswers && result.wrongAnswers.length > 0) {
+      document.getElementById('wrong-answers-section').style.display = 'block';
+      document.getElementById('wrong-answers-content').innerHTML = result.wrongAnswers.map((w, i) => `
+        <div style="background: var(--danger-light); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; border: 1px solid #fecaca;">
+          <div style="font-size: 0.85rem; font-weight: 700; color: #991b1b; margin-bottom: 6px;"><i class="fa-solid fa-xmark"></i> السؤال ${i + 1}: ${w.question || 'سؤال'}</div>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8rem;">
+            <span style="color: var(--danger);"><i class="fa-solid fa-times"></i> إجابتك: ${w.selectedAnswer || '-'}</span>
+            <span style="color: var(--success);"><i class="fa-solid fa-check"></i> الصحيحة: ${w.correctAnswer || '-'}</span>
+          </div>
+        </div>`).join('');
+    }
+
+    if (pct >= 80) setTimeout(() => launchConfetti(), 500);
+  }
+
+  function resetResults() {
+    Storage.resetQuizResults();
+    showToast('تم إعادة تعيين النتائج', 'success');
+    setTimeout(() => { window.location.href = 'arabic-quiz.html'; }, 1500);
+  }
+</script>
+</body>
+</html>

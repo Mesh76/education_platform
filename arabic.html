@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة تعليمية - اللغة العربية</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">منصة تعليمية</span>
+        <span class="nav-logo-sub">للمرحلة الابتدائية</span>
+      </div>
+    </a>
+    <div class="nav-menu" id="nav-menu">
+      <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
+      <a href="subjects.html" class="nav-link active"><i class="fa-solid fa-book-open"></i> المواد</a>
+      <a href="games.html" class="nav-link"><i class="fa-solid fa-gamepad"></i> الألعاب</a>
+      <a href="learning-plan.html" class="nav-link"><i class="fa-solid fa-map"></i> الخطة العلاجية</a>
+      <a href="tips.html" class="nav-link"><i class="fa-solid fa-lightbulb"></i> نصائح</a>
+      <a href="about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> عن المنصة</a>
+      <a href="contact.html" class="nav-link"><i class="fa-solid fa-envelope"></i> تواصل</a>
+    </div>
+    <div class="nav-actions">
+      <a href="arabic-quiz.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-play"></i> ابدأ الاختبار</a>
+      <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="page-header" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="badge badge-secondary" style="background: rgba(255,255,255,0.2); color: white; margin-bottom: 12px;">
+          <i class="fa-solid fa-pen-nib"></i> مادة دراسية
+        </div>
+        <h1 class="page-header-title">اللغة العربية</h1>
+        <p class="page-header-subtitle">تعلّم قواعد اللغة العربية والإملاء والتعبير بأسلوب شيّق</p>
+        <div class="breadcrumb">
+          <a href="index.html">الرئيسية</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <a href="subjects.html">المواد</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <span>اللغة العربية</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+
+      <div class="subject-hero-content" style="margin-bottom: 56px;">
+        <div class="subject-hero-image">
+          <img src="arabic_subject.png" alt="اللغة العربية">
+        </div>
+        <div>
+          <div class="badge badge-secondary mb-2"><i class="fa-solid fa-pen-nib"></i> اللغة العربية</div>
+          <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 16px;">اكتشف جمال لغتنا العربية</h2>
+          <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 24px;">
+            اللغة العربية هي لغة الكون! في هذه المادة ستتعلم قواعد النحو والإملاء والمفردات والتعبير الفني بطريقة ممتعة ومبسطة تناسب طلاب المرحلة الابتدائية.
+          </p>
+          <div class="subject-info-grid">
+            <div class="subject-info-item">
+              <i class="fa-solid fa-list-check"></i>
+              <div class="subject-info-text"><strong>12 سؤال</strong><span>في الاختبار</span></div>
+            </div>
+            <div class="subject-info-item">
+              <i class="fa-solid fa-clock"></i>
+              <div class="subject-info-text"><strong>30 ثانية</strong><span>لكل سؤال</span></div>
+            </div>
+            <div class="subject-info-item">
+              <i class="fa-solid fa-star"></i>
+              <div class="subject-info-text"><strong>10 نقاط</strong><span>لكل إجابة صحيحة</span></div>
+            </div>
+            <div class="subject-info-item">
+              <i class="fa-solid fa-layer-group"></i>
+              <div class="subject-info-text"><strong>6 مواضيع</strong><span>متنوعة</span></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;">
+            <a href="arabic-quiz.html" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-play"></i> ابدأ الاختبار
+            </a>
+            <a href="arabic-result.html" class="btn btn-outline">
+              <i class="fa-solid fa-chart-bar"></i> النتائج السابقة
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">مواضيع اللغة العربية</h2>
+        <p class="section-subtitle">المواضيع التي ستتعلمها في هذه المادة</p>
+      </div>
+
+      <div class="lessons-grid" style="margin-bottom: 48px;">
+        <div class="lesson-card">
+          <div class="lesson-number bg-primary" style="color: white;">1</div>
+          <div class="lesson-info">
+            <div class="lesson-title">الجمع والمفرد</div>
+            <div class="lesson-meta"><i class="fa-solid fa-layer-group"></i> أساسيات جمع الكلمات ومفردها</div>
+          </div>
+          <span class="badge badge-secondary">أساسي</span>
+        </div>
+        <div class="lesson-card">
+          <div class="lesson-number bg-primary" style="color: white;">2</div>
+          <div class="lesson-info">
+            <div class="lesson-title">أنواع الكلمات</div>
+            <div class="lesson-meta"><i class="fa-solid fa-layer-group"></i> الاسم والفعل والحرف</div>
+          </div>
+          <span class="badge badge-secondary">أساسي</span>
+        </div>
+        <div class="lesson-card">
+          <div class="lesson-number bg-secondary" style="color: white;">3</div>
+          <div class="lesson-info">
+            <div class="lesson-title">الأضداد</div>
+            <div class="lesson-meta"><i class="fa-solid fa-layer-group"></i> الكلمات المتضادة</div>
+          </div>
+          <span class="badge badge-secondary">متوسط</span>
+        </div>
+        <div class="lesson-card">
+          <div class="lesson-number bg-secondary" style="color: white;">4</div>
+          <div class="lesson-info">
+            <div class="lesson-title">الإعراب</div>
+            <div class="lesson-meta"><i class="fa-solid fa-layer-group"></i> حركات الإعراب الأساسية</div>
+          </div>
+          <span class="badge badge-secondary">متوسط</span>
+        </div>
+        <div class="lesson-card">
+          <div class="lesson-number bg-gold" style="color: white;">5</div>
+          <div class="lesson-info">
+            <div class="lesson-title">المذكر والمؤنث</div>
+            <div class="lesson-meta"><i class="fa-solid fa-layer-group"></i> تصنيف الكلمات حسب النوع</div>
+          </div>
+          <span class="badge badge-gold">متقدم</span>
+        </div>
+        <div class="lesson-card">
+          <div class="lesson-number bg-gold" style="color: white;">6</div>
+          <div class="lesson-info">
+            <div class="lesson-title">الحروف</div>
+            <div class="lesson-meta"><i class="fa-solid fa-layer-group"></i> حروف الهجاء والإملاء</div>
+          </div>
+          <span class="badge badge-gold">متقدم</span>
+        </div>
+      </div>
+
+      <div style="background: linear-gradient(135deg, var(--primary-light), var(--secondary-light)); border-radius: var(--radius-xl); padding: 40px; text-align: center;">
+        <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 12px;">هل أنت مستعد للاختبار؟</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 24px;">اختبر معلوماتك في اللغة العربية وشاهد نتيجتك</p>
+        <a href="arabic-quiz.html" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-rocket"></i> ابدأ الاختبار الآن
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="footer-logo-text">منصة تعليمية</span>
+        </div>
+        <p class="footer-desc">منصة تعليمية متكاملة للصفوف الابتدائية في المملكة العربية السعودية. نهدف إلى جعل التعلم ممتعاً وفعّالاً لكل طالب.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-snapchat"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">المواد الدراسية</h4>
+        <div class="footer-links">
+          <a href="math.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الرياضيات</a>
+          <a href="arabic.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة العربية</a>
+          <a href="english.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة الإنجليزية</a>
+          <a href="science.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> العلوم</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">الألعاب</h4>
+        <div class="footer-links">
+          <a href="memory-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> لعبة الذاكرة</a>
+          <a href="word-match-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> مطابقة الكلمات</a>
+          <a href="spelling-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> ترتيب الحروف</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">روابط مهمة</h4>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> عن المنصة</a>
+          <a href="learning-plan.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الخطة العلاجية</a>
+          <a href="tips.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> نصائح دراسية</a>
+          <a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">جميع الحقوق محفوظة &copy; 2026 منصة تعليمية - المملكة العربية السعودية</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">سياسة الخصوصية</a>
+        <a href="#" class="footer-bottom-link">شروط الاستخدام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top"><i class="fa-solid fa-chevron-up"></i></button>
+<div class="sticky-reset">
+  <button class="btn-reset" data-action="reset" data-target="all"><i class="fa-solid fa-rotate-left"></i> إعادة التعيين</button>
+</div>
+
+<script src="storage.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

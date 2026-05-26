@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة تعليمية - الألعاب التعليمية</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">منصة تعليمية</span>
+        <span class="nav-logo-sub">للمرحلة الابتدائية</span>
+      </div>
+    </a>
+    <div class="nav-menu" id="nav-menu">
+      <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
+      <a href="subjects.html" class="nav-link"><i class="fa-solid fa-book-open"></i> المواد</a>
+      <a href="games.html" class="nav-link active"><i class="fa-solid fa-gamepad"></i> الألعاب</a>
+      <a href="learning-plan.html" class="nav-link"><i class="fa-solid fa-map"></i> الخطة العلاجية</a>
+      <a href="tips.html" class="nav-link"><i class="fa-solid fa-lightbulb"></i> نصائح</a>
+      <a href="about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> عن المنصة</a>
+      <a href="contact.html" class="nav-link"><i class="fa-solid fa-envelope"></i> تواصل</a>
+    </div>
+    <div class="nav-actions">
+      <a href="subjects.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-book-open"></i> المواد</a>
+      <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="page-header" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);">
+    <div class="container">
+      <div class="page-header-content">
+        <div class="badge badge-primary" style="background: rgba(255,255,255,0.2); color: white; margin-bottom: 12px;">
+          <i class="fa-solid fa-gamepad"></i> ألعاب تعليمية
+        </div>
+        <h1 class="page-header-title">الألعاب التعليمية</h1>
+        <p class="page-header-subtitle">تعلّم وأنت تلعب مع ألعابنا التفاعلية الممتعة</p>
+        <div class="breadcrumb">
+          <a href="index.html">الرئيسية</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <span>الألعاب</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="section-header">
+        <h2 class="section-title">اختر لعبتك</h2>
+        <p class="section-subtitle">ثلاث ألعاب تعليمية ممتعة تنتظرك</p>
+      </div>
+
+      <div class="games-grid" style="margin-bottom: 60px;">
+
+        <div class="game-card-big">
+          <div class="game-card-big-header">
+            <img src="memory_game.png" alt="لعبة الذاكرة">
+            <div class="game-card-big-overlay"></div>
+            <div class="game-card-big-content">
+              <div class="game-card-big-icon">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <h2 class="game-card-big-title">لعبة الذاكرة</h2>
+              <p class="game-card-big-subtitle">Memory Game</p>
+            </div>
+          </div>
+          <div class="game-card-big-body">
+            <p class="game-card-big-desc">
+              اكتشف الأزواج المتطابقة من البطاقات المقلوبة! تعمل على تقوية الذاكرة والتركيز.
+              تحتوي على حروف عربية وأرقام وكلمات إنجليزية.
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
+              <span class="badge badge-primary"><i class="fa-solid fa-brain"></i> ذاكرة</span>
+              <span class="badge badge-primary"><i class="fa-solid fa-eye"></i> تركيز</span>
+              <span class="badge badge-primary"><i class="fa-solid fa-clock"></i> سرعة</span>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+              <a href="memory-game.html" class="btn btn-primary btn-lg">
+                <i class="fa-solid fa-play"></i> العب الآن
+              </a>
+              <div style="display: flex; gap: 16px;">
+                <div style="text-align: center;">
+                  <div style="font-weight: 800; color: var(--primary); font-size: 1.1rem;" id="memory-best-score">-</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">أفضل وقت</div>
+                </div>
+                <div style="text-align: center;">
+                  <div style="font-weight: 800; color: var(--primary); font-size: 1.1rem;" id="memory-plays">0</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">مرة لعب</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-card-big">
+          <div class="game-card-big-header">
+            <img src="word_matching_game.png" alt="مطابقة الكلمات">
+            <div class="game-card-big-overlay" style="background: linear-gradient(to top, rgba(124,58,237,0.9), transparent);"></div>
+            <div class="game-card-big-content">
+              <div class="game-card-big-icon" style="background: linear-gradient(135deg, #7c3aed, #6d28d9);">
+                <i class="fa-solid fa-link"></i>
+              </div>
+              <h2 class="game-card-big-title">مطابقة الكلمات</h2>
+              <p class="game-card-big-subtitle">Word Match</p>
+            </div>
+          </div>
+          <div class="game-card-big-body">
+            <p class="game-card-big-desc">
+              طابق الكلمات العربية مع ترجمتها الإنجليزية أو المعادلات الرياضية مع نتائجها.
+              لعبة ممتعة تنمي المفردات والتفكير المنطقي.
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
+              <span class="badge badge-secondary"><i class="fa-solid fa-language"></i> لغات</span>
+              <span class="badge badge-secondary"><i class="fa-solid fa-calculator"></i> رياضيات</span>
+              <span class="badge badge-secondary"><i class="fa-solid fa-link"></i> مطابقة</span>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+              <a href="word-match-game.html" class="btn btn-secondary btn-lg">
+                <i class="fa-solid fa-play"></i> العب الآن
+              </a>
+              <div style="display: flex; gap: 16px;">
+                <div style="text-align: center;">
+                  <div style="font-weight: 800; color: var(--secondary); font-size: 1.1rem;" id="match-best-score">-</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">أعلى نقاط</div>
+                </div>
+                <div style="text-align: center;">
+                  <div style="font-weight: 800; color: var(--secondary); font-size: 1.1rem;" id="match-plays">0</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">مرة لعب</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-card-big">
+          <div class="game-card-big-header">
+            <img src="letter_ordering_game.png" alt="ترتيب الحروف">
+            <div class="game-card-big-overlay" style="background: linear-gradient(to top, rgba(245,158,11,0.9), transparent);"></div>
+            <div class="game-card-big-content">
+              <div class="game-card-big-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                <i class="fa-solid fa-spell-check"></i>
+              </div>
+              <h2 class="game-card-big-title">ترتيب الحروف</h2>
+              <p class="game-card-big-subtitle">Spelling Game</p>
+            </div>
+          </div>
+          <div class="game-card-big-body">
+            <p class="game-card-big-desc">
+              رتّب الحروف المبعثرة لتكوين الكلمة الصحيحة! تطوّر مهاراتك الإملائية في اللغتين
+              العربية والإنجليزية بطريقة ممتعة وتفاعلية.
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
+              <span class="badge badge-gold"><i class="fa-solid fa-spell-check"></i> إملاء</span>
+              <span class="badge badge-gold"><i class="fa-solid fa-font"></i> حروف</span>
+              <span class="badge badge-gold"><i class="fa-solid fa-puzzle-piece"></i> ترتيب</span>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+              <a href="spelling-game.html" class="btn btn-gold btn-lg">
+                <i class="fa-solid fa-play"></i> العب الآن
+              </a>
+              <div style="display: flex; gap: 16px;">
+                <div style="text-align: center;">
+                  <div style="font-weight: 800; color: var(--gold); font-size: 1.1rem;" id="spell-best-score">-</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">أعلى نقاط</div>
+                </div>
+                <div style="text-align: center;">
+                  <div style="font-weight: 800; color: var(--gold); font-size: 1.1rem;" id="spell-plays">0</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">مرة لعب</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card" style="background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));">
+        <div class="card-body" style="padding: 32px;">
+          <div style="display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap;">
+            <div style="width: 56px; height: 56px; background: var(--primary); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.4rem; flex-shrink: 0;">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 8px; font-size: 1.1rem;">نصيحة للاعبين</h3>
+              <p style="color: var(--text-secondary); line-height: 1.7; margin: 0;">
+                الألعاب التعليمية ليست مجرد ترفيه، بل هي أداة فعّالة لتعزيز التعلم. العب بانتظام لتحسين مهاراتك في الذاكرة والإملاء والمفردات. كلما لعبت أكثر، كلما تعلمت أكثر!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="footer-logo-text">منصة تعليمية</span>
+        </div>
+        <p class="footer-desc">منصة تعليمية متكاملة للصفوف الابتدائية في المملكة العربية السعودية. نهدف إلى جعل التعلم ممتعاً وفعّالاً لكل طالب.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-snapchat"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">المواد الدراسية</h4>
+        <div class="footer-links">
+          <a href="math.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الرياضيات</a>
+          <a href="arabic.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة العربية</a>
+          <a href="english.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة الإنجليزية</a>
+          <a href="science.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> العلوم</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">الألعاب</h4>
+        <div class="footer-links">
+          <a href="memory-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> لعبة الذاكرة</a>
+          <a href="word-match-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> مطابقة الكلمات</a>
+          <a href="spelling-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> ترتيب الحروف</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">روابط مهمة</h4>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> عن المنصة</a>
+          <a href="learning-plan.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الخطة العلاجية</a>
+          <a href="tips.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> نصائح دراسية</a>
+          <a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">جميع الحقوق محفوظة &copy; 2026 منصة تعليمية - المملكة العربية السعودية</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">سياسة الخصوصية</a>
+        <a href="#" class="footer-bottom-link">شروط الاستخدام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top"><i class="fa-solid fa-chevron-up"></i></button>
+<div class="sticky-reset">
+  <button class="btn-reset" onclick="resetGames()"><i class="fa-solid fa-rotate-left"></i> إعادة التعيين</button>
+</div>
+
+<script src="storage.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const memBest = Storage.getBestGameScore('memory');
+    const matchBest = Storage.getBestGameScore('wordmatch');
+    const spellBest = Storage.getBestGameScore('spelling');
+
+    const memBestEl = document.getElementById('memory-best-score');
+    const matchBestEl = document.getElementById('match-best-score');
+    const spellBestEl = document.getElementById('spell-best-score');
+    const memPlaysEl = document.getElementById('memory-plays');
+    const matchPlaysEl = document.getElementById('match-plays');
+    const spellPlaysEl = document.getElementById('spell-plays');
+
+    if (memBestEl) memBestEl.textContent = memBest > 0 ? memBest : '-';
+    if (matchBestEl) matchBestEl.textContent = matchBest > 0 ? matchBest : '-';
+    if (spellBestEl) spellBestEl.textContent = spellBest > 0 ? spellBest : '-';
+    if (memPlaysEl) memPlaysEl.textContent = Storage.getGameScores('memory').length;
+    if (matchPlaysEl) matchPlaysEl.textContent = Storage.getGameScores('wordmatch').length;
+    if (spellPlaysEl) spellPlaysEl.textContent = Storage.getGameScores('spelling').length;
+  });
+
+  function resetGames() {
+    Storage.resetGameScores();
+    showToast('تم إعادة تعيين إحصائيات الألعاب', 'success');
+    setTimeout(() => location.reload(), 1500);
+  }
+</script>
+</body>
+</html>

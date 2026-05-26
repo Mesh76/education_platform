@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة تعليمية - مطابقة الكلمات</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">منصة تعليمية</span>
+        <span class="nav-logo-sub">للمرحلة الابتدائية</span>
+      </div>
+    </a>
+    <div class="nav-menu" id="nav-menu">
+      <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
+      <a href="games.html" class="nav-link active"><i class="fa-solid fa-gamepad"></i> الألعاب</a>
+    </div>
+    <div class="nav-actions">
+      <a href="games.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-right"></i> الألعاب</a>
+      <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="page-header" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); padding: 36px 0;">
+    <div class="container">
+      <div class="page-header-content">
+        <h1 class="page-header-title">مطابقة الكلمات</h1>
+        <p class="page-header-subtitle">طابق الكلمات مع معانيها أو ترجمتها</p>
+        <div class="breadcrumb">
+          <a href="index.html">الرئيسية</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <a href="games.html">الألعاب</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <span>مطابقة الكلمات</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div class="container">
+
+      <div class="game-scoreboard">
+        <div class="game-score-item">
+          <span class="game-score-value" id="wordmatch-score">0</span>
+          <span class="game-score-label">النقاط</span>
+        </div>
+        <div class="game-score-divider"></div>
+        <div class="game-score-item">
+          <span class="game-score-value" id="wordmatch-moves">0</span>
+          <span class="game-score-label">المحاولات</span>
+        </div>
+        <div class="game-score-divider"></div>
+        <div class="game-score-item">
+          <span class="game-score-value" id="wordmatch-matched">0/0</span>
+          <span class="game-score-label">المطابقات</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px;">
+        <select class="form-input form-select" id="match-set" style="width: auto; padding: 10px 40px 10px 16px;">
+          <option value="arabicEnglish">عربي - إنجليزي</option>
+          <option value="arabicMeaning">كلمات ومعانيها</option>
+          <option value="mathEquations">معادلات رياضية</option>
+        </select>
+        <button class="btn btn-secondary" onclick="startGame()">
+          <i class="fa-solid fa-play"></i> ابدأ اللعبة
+        </button>
+        <button class="btn btn-outline" onclick="resetGame()">
+          <i class="fa-solid fa-rotate-left"></i> إعادة تعيين
+        </button>
+      </div>
+
+      <div class="card" style="margin-bottom: 24px; background: var(--secondary-light); border-color: var(--secondary-muted);">
+        <div class="card-body" style="padding: 16px 24px;">
+          <div style="display: flex; align-items: center; gap: 10px; color: var(--secondary); font-size: 0.875rem; font-weight: 600;">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>اضغط على كلمة من العمود الأيمن ثم على مقابلها في العمود الأيسر لإجراء المطابقة</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="match-start-screen" class="card" style="max-width: 600px; margin: 0 auto; text-align: center;">
+        <div class="card-body" style="padding: 48px;">
+          <div style="font-size: 3rem; color: var(--secondary); margin-bottom: 16px;">
+            <i class="fa-solid fa-link"></i>
+          </div>
+          <h3 style="margin-bottom: 12px;">لعبة مطابقة الكلمات</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 24px; line-height: 1.7;">
+            اختر مجموعة الكلمات ثم اضغط "ابدأ اللعبة". طابق كل كلمة مع معناها أو ترجمتها الصحيحة.
+          </p>
+          <button class="btn btn-secondary btn-lg" onclick="startGame()" style="width: 100%;">
+            <i class="fa-solid fa-play"></i> ابدأ اللعبة
+          </button>
+        </div>
+      </div>
+
+      <div id="match-game-area" class="hidden">
+        <div class="word-match-container" style="max-width: 720px; margin: 0 auto;">
+          <div class="word-column">
+            <div class="word-column-title">
+              <i class="fa-solid fa-font"></i> الكلمة
+            </div>
+            <div id="left-column"></div>
+          </div>
+          <div class="word-column">
+            <div class="word-column-title">
+              <i class="fa-solid fa-language"></i> المعنى
+            </div>
+            <div id="right-column"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="footer-logo-text">منصة تعليمية</span>
+        </div>
+        <p class="footer-desc">منصة تعليمية متكاملة للصفوف الابتدائية في المملكة العربية السعودية. نهدف إلى جعل التعلم ممتعاً وفعّالاً لكل طالب.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-snapchat"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">المواد الدراسية</h4>
+        <div class="footer-links">
+          <a href="math.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الرياضيات</a>
+          <a href="arabic.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة العربية</a>
+          <a href="english.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة الإنجليزية</a>
+          <a href="science.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> العلوم</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">الألعاب</h4>
+        <div class="footer-links">
+          <a href="memory-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> لعبة الذاكرة</a>
+          <a href="word-match-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> مطابقة الكلمات</a>
+          <a href="spelling-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> ترتيب الحروف</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">روابط مهمة</h4>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> عن المنصة</a>
+          <a href="learning-plan.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الخطة العلاجية</a>
+          <a href="tips.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> نصائح دراسية</a>
+          <a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">جميع الحقوق محفوظة &copy; 2026 منصة تعليمية - المملكة العربية السعودية</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">سياسة الخصوصية</a>
+        <a href="#" class="footer-bottom-link">شروط الاستخدام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top"><i class="fa-solid fa-chevron-up"></i></button>
+<div class="sticky-reset">
+  <button class="btn-reset" onclick="resetGame()"><i class="fa-solid fa-rotate-left"></i> إعادة التعيين</button>
+</div>
+
+<script src="storage.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script src="games.js"></script>
+<script>
+  function startGame() {
+    const set = document.getElementById('match-set').value;
+    document.getElementById('match-start-screen').classList.add('hidden');
+    document.getElementById('match-game-area').classList.remove('hidden');
+    WordMatchGame.init(set);
+  }
+
+  function resetGame() {
+    document.getElementById('match-start-screen').classList.remove('hidden');
+    document.getElementById('match-game-area').classList.add('hidden');
+    WordMatchGame.pairs = [];
+    WordMatchGame.selectedLeft = null;
+    WordMatchGame.selectedRight = null;
+    WordMatchGame.matchedCount = 0;
+    WordMatchGame.score = 0;
+    WordMatchGame.moves = 0;
+    WordMatchGame.updateScore();
+    showToast('تم إعادة تعيين اللعبة', 'info');
+  }
+</script>
+</body>
+</html>

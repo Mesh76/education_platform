@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة تعليمية - تواصل معنا</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">منصة تعليمية</span>
+        <span class="nav-logo-sub">للمرحلة الابتدائية</span>
+      </div>
+    </a>
+    <div class="nav-menu" id="nav-menu">
+      <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
+      <a href="subjects.html" class="nav-link"><i class="fa-solid fa-book-open"></i> المواد</a>
+      <a href="games.html" class="nav-link"><i class="fa-solid fa-gamepad"></i> الألعاب</a>
+      <a href="learning-plan.html" class="nav-link"><i class="fa-solid fa-map"></i> الخطة العلاجية</a>
+      <a href="tips.html" class="nav-link"><i class="fa-solid fa-lightbulb"></i> نصائح</a>
+      <a href="about.html" class="nav-link"><i class="fa-solid fa-circle-info"></i> عن المنصة</a>
+      <a href="contact.html" class="nav-link active"><i class="fa-solid fa-envelope"></i> تواصل</a>
+    </div>
+    <div class="nav-actions">
+      <a href="subjects.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-play"></i> ابدأ التعلم</a>
+      <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <h1 class="page-header-title">تواصل معنا</h1>
+        <p class="page-header-subtitle">نحن هنا للمساعدة والإجابة على استفساراتك</p>
+        <div class="breadcrumb">
+          <a href="index.html">الرئيسية</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <span>تواصل معنا</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div class="contact-info-card">
+          <h2 class="contact-info-title">نسعد بتواصلك معنا</h2>
+          <p class="contact-info-desc">هل لديك سؤال أو اقتراح؟ تواصل معنا وسنرد عليك في أقرب وقت ممكن.</p>
+
+          <div class="contact-info-items">
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-info-text">
+                <strong>البريد الإلكتروني</strong>
+                <span>info@edu-platform.sa</span>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="contact-info-text">
+                <strong>الهاتف</strong>
+                <span>920-000-000</span>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="contact-info-text">
+                <strong>الموقع</strong>
+                <span>الرياض، المملكة العربية السعودية</span>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fa-solid fa-clock"></i></div>
+              <div class="contact-info-text">
+                <strong>ساعات العمل</strong>
+                <span>الأحد - الخميس: 8 ص - 5 م</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 32px;">
+            <p style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 16px;">تابعنا على منصات التواصل</p>
+            <div style="display: flex; gap: 10px;">
+              <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#" class="social-btn"><i class="fa-brands fa-snapchat"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; color: var(--text-primary);">أرسل رسالة</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 28px;">سنرد على رسالتك خلال 24 ساعة</p>
+
+          <form id="contact-form" onsubmit="submitForm(event)">
+            <div class="grid grid-2 gap-2" style="margin-bottom: 0;">
+              <div class="form-group">
+                <label class="form-label">الاسم الكامل</label>
+                <input type="text" class="form-input" placeholder="أدخل اسمك الكامل" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">البريد الإلكتروني</label>
+                <input type="email" class="form-input" placeholder="example@email.com" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">الموضوع</label>
+              <select class="form-input form-select" required>
+                <option value="">اختر الموضوع</option>
+                <option>استفسار عن المنصة</option>
+                <option>مشكلة تقنية</option>
+                <option>اقتراح تحسين</option>
+                <option>طلب إضافة محتوى</option>
+                <option>أخرى</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">الرسالة</label>
+              <textarea class="form-input form-textarea" placeholder="اكتب رسالتك هنا..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i>
+              إرسال الرسالة
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 60px;">
+        <div class="section-header">
+          <h2 class="section-title">الأسئلة الشائعة</h2>
+          <p class="section-subtitle">إجابات على أكثر الأسئلة شيوعاً</p>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+
+          <div class="card">
+            <div class="card-body" style="cursor: pointer;" onclick="toggleFaq(this)">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <h4 style="margin: 0; font-size: 1rem;">هل المنصة مجانية تماماً؟</h4>
+                <i class="fa-solid fa-chevron-down" style="color: var(--primary); transition: transform 0.3s;"></i>
+              </div>
+              <p style="margin-top: 12px; display: none; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7;">
+                نعم! منصة تعليمية مجانية تماماً لجميع الطلاب. لا توجد رسوم خفية أو اشتراكات مدفوعة.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body" style="cursor: pointer;" onclick="toggleFaq(this)">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <h4 style="margin: 0; font-size: 1rem;">ما الصفوف الدراسية التي تدعمها المنصة؟</h4>
+                <i class="fa-solid fa-chevron-down" style="color: var(--primary); transition: transform 0.3s;"></i>
+              </div>
+              <p style="margin-top: 12px; display: none; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7;">
+                المنصة مصممة للصفوف الابتدائية (الأول حتى السادس) في المملكة العربية السعودية.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body" style="cursor: pointer;" onclick="toggleFaq(this)">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <h4 style="margin: 0; font-size: 1rem;">هل يمكن استخدام المنصة على الجوال؟</h4>
+                <i class="fa-solid fa-chevron-down" style="color: var(--primary); transition: transform 0.3s;"></i>
+              </div>
+              <p style="margin-top: 12px; display: none; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7;">
+                نعم، المنصة متوافقة مع جميع الأجهزة بما فيها الهواتف الذكية والأجهزة اللوحية وأجهزة الكمبيوتر.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body" style="cursor: pointer;" onclick="toggleFaq(this)">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <h4 style="margin: 0; font-size: 1rem;">كيف تعمل الخطة العلاجية؟</h4>
+                <i class="fa-solid fa-chevron-down" style="color: var(--primary); transition: transform 0.3s;"></i>
+              </div>
+              <p style="margin-top: 12px; display: none; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7;">
+                بعد إجراء الاختبارات، تحلل المنصة إجاباتك وتحدد المواضيع التي تحتاج لمزيد من التدريب، ثم تقدم لك خطة علاجية مخصصة.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="footer-logo-text">منصة تعليمية</span>
+        </div>
+        <p class="footer-desc">منصة تعليمية متكاملة للصفوف الابتدائية في المملكة العربية السعودية. نهدف إلى جعل التعلم ممتعاً وفعّالاً لكل طالب.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-snapchat"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">المواد الدراسية</h4>
+        <div class="footer-links">
+          <a href="math.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الرياضيات</a>
+          <a href="arabic.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة العربية</a>
+          <a href="english.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة الإنجليزية</a>
+          <a href="science.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> العلوم</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">الألعاب</h4>
+        <div class="footer-links">
+          <a href="memory-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> لعبة الذاكرة</a>
+          <a href="word-match-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> مطابقة الكلمات</a>
+          <a href="spelling-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> ترتيب الحروف</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">روابط مهمة</h4>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> عن المنصة</a>
+          <a href="learning-plan.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الخطة العلاجية</a>
+          <a href="tips.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> نصائح دراسية</a>
+          <a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">جميع الحقوق محفوظة &copy; 2026 منصة تعليمية - المملكة العربية السعودية</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">سياسة الخصوصية</a>
+        <a href="#" class="footer-bottom-link">شروط الاستخدام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top"><i class="fa-solid fa-chevron-up"></i></button>
+<div class="sticky-reset">
+  <button class="btn-reset" data-action="reset" data-target="all"><i class="fa-solid fa-rotate-left"></i> إعادة التعيين</button>
+</div>
+
+<script src="storage.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+  function submitForm(e) {
+    e.preventDefault();
+    showToast('تم إرسال رسالتك بنجاح! سنرد عليك قريباً.', 'success', 4000);
+    e.target.reset();
+  }
+
+  function toggleFaq(el) {
+    const p = el.querySelector('p');
+    const icon = el.querySelector('i');
+    if (p.style.display === 'none' || !p.style.display) {
+      p.style.display = 'block';
+      icon.style.transform = 'rotate(180deg)';
+    } else {
+      p.style.display = 'none';
+      icon.style.transform = 'rotate(0deg)';
+    }
+  }
+</script>
+</body>
+</html>

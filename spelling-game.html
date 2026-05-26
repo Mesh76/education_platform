@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة تعليمية - ترتيب الحروف</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-title">منصة تعليمية</span>
+        <span class="nav-logo-sub">للمرحلة الابتدائية</span>
+      </div>
+    </a>
+    <div class="nav-menu" id="nav-menu">
+      <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
+      <a href="games.html" class="nav-link active"><i class="fa-solid fa-gamepad"></i> الألعاب</a>
+    </div>
+    <div class="nav-actions">
+      <a href="games.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-right"></i> الألعاب</a>
+      <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <div class="page-header" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); padding: 36px 0;">
+    <div class="container">
+      <div class="page-header-content">
+        <h1 class="page-header-title">ترتيب الحروف</h1>
+        <p class="page-header-subtitle">رتّب الحروف لتكوين الكلمة الصحيحة</p>
+        <div class="breadcrumb">
+          <a href="index.html">الرئيسية</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <a href="games.html">الألعاب</a>
+          <span class="breadcrumb-sep"><i class="fa-solid fa-chevron-left"></i></span>
+          <span>ترتيب الحروف</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div class="container">
+
+      <div class="game-scoreboard">
+        <div class="game-score-item">
+          <span class="game-score-value" id="spelling-score">0</span>
+          <span class="game-score-label">النقاط</span>
+        </div>
+        <div class="game-score-divider"></div>
+        <div class="game-score-item">
+          <span class="game-score-value" id="spelling-streak">0</span>
+          <span class="game-score-label">التتالي</span>
+        </div>
+        <div class="game-score-divider"></div>
+        <div class="game-score-item">
+          <span class="game-score-value" id="spelling-progress">0/5</span>
+          <span class="game-score-label">التقدم</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px;">
+        <select class="form-input form-select" id="spell-level" style="width: auto; padding: 10px 40px 10px 16px;">
+          <option value="easy">سهل</option>
+          <option value="medium">متوسط</option>
+          <option value="hard">صعب</option>
+        </select>
+        <button class="btn btn-gold" onclick="startGame()">
+          <i class="fa-solid fa-play"></i> ابدأ اللعبة
+        </button>
+        <button class="btn btn-outline" onclick="resetGame()">
+          <i class="fa-solid fa-rotate-left"></i> إعادة تعيين
+        </button>
+      </div>
+
+      <div class="card" style="margin-bottom: 24px; background: var(--gold-light); border-color: #fde68a;">
+        <div class="card-body" style="padding: 16px 24px;">
+          <div style="display: flex; align-items: center; gap: 10px; color: #92400e; font-size: 0.875rem; font-weight: 600;">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>اضغط على الحروف بالترتيب الصحيح لتكوين الكلمة. اضغط على الحرف في منطقة الإجابة لإزالته.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="spelling-start-screen" class="spelling-container">
+        <div class="card" style="text-align: center;">
+          <div class="card-body" style="padding: 48px;">
+            <div style="font-size: 3rem; color: var(--gold); margin-bottom: 16px;">
+              <i class="fa-solid fa-spell-check"></i>
+            </div>
+            <h3 style="margin-bottom: 12px;">لعبة ترتيب الحروف</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 24px; line-height: 1.7;">
+              ستظهر لك صورة أو تلميح لكلمة. اضغط على الحروف المبعثرة بالترتيب الصحيح لتكوين الكلمة!
+            </p>
+            <button class="btn btn-gold btn-lg" onclick="startGame()" style="width: 100%;">
+              <i class="fa-solid fa-play"></i> ابدأ اللعبة
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="spelling-game-area" class="spelling-container hidden">
+        <div class="spelling-word-display">
+          <p class="spelling-hint" id="spelling-hint">تلميح سيظهر هنا</p>
+          <img class="spelling-image" id="spelling-image" src="" alt="" style="max-width: 160px; height: 120px; object-fit: cover; border-radius: var(--radius-lg); display: block; margin: 0 auto 16px;">
+          <div class="answer-tiles" id="answer-tiles"></div>
+          <div class="letter-tiles" id="letter-tiles"></div>
+          <div style="display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap;">
+            <button class="btn btn-outline btn-sm" onclick="SpellingGame.resetCurrentWord()">
+              <i class="fa-solid fa-eraser"></i> مسح الإجابة
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="footer-logo-text">منصة تعليمية</span>
+        </div>
+        <p class="footer-desc">منصة تعليمية متكاملة للصفوف الابتدائية في المملكة العربية السعودية. نهدف إلى جعل التعلم ممتعاً وفعّالاً لكل طالب.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-snapchat"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">المواد الدراسية</h4>
+        <div class="footer-links">
+          <a href="math.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الرياضيات</a>
+          <a href="arabic.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة العربية</a>
+          <a href="english.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> اللغة الإنجليزية</a>
+          <a href="science.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> العلوم</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">الألعاب</h4>
+        <div class="footer-links">
+          <a href="memory-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> لعبة الذاكرة</a>
+          <a href="word-match-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> مطابقة الكلمات</a>
+          <a href="spelling-game.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> ترتيب الحروف</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-col-title">روابط مهمة</h4>
+        <div class="footer-links">
+          <a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> عن المنصة</a>
+          <a href="learning-plan.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> الخطة العلاجية</a>
+          <a href="tips.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> نصائح دراسية</a>
+          <a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-left"></i> تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">جميع الحقوق محفوظة &copy; 2026 منصة تعليمية - المملكة العربية السعودية</p>
+      <div class="footer-bottom-links">
+        <a href="#" class="footer-bottom-link">سياسة الخصوصية</a>
+        <a href="#" class="footer-bottom-link">شروط الاستخدام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top"><i class="fa-solid fa-chevron-up"></i></button>
+<div class="sticky-reset">
+  <button class="btn-reset" onclick="resetGame()"><i class="fa-solid fa-rotate-left"></i> إعادة التعيين</button>
+</div>
+
+<script src="storage.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script src="games.js"></script>
+<script>
+  function startGame() {
+    const level = document.getElementById('spell-level').value;
+    document.getElementById('spelling-start-screen').classList.add('hidden');
+    document.getElementById('spelling-game-area').classList.remove('hidden');
+    SpellingGame.init(level);
+  }
+
+  function resetGame() {
+    document.getElementById('spelling-start-screen').classList.remove('hidden');
+    document.getElementById('spelling-game-area').classList.add('hidden');
+    SpellingGame.words = [];
+    SpellingGame.currentWordIndex = 0;
+    SpellingGame.selectedLetters = [];
+    SpellingGame.score = 0;
+    SpellingGame.streak = 0;
+    SpellingGame.updateScore();
+    showToast('تم إعادة تعيين اللعبة', 'info');
+  }
+</script>
+</body>
+</html>
